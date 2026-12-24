@@ -12,6 +12,7 @@ from brain import (
     search_brain,
     update_metrics,
 )
+from card import build_editorial_html
 
 
 class MarketingBrainTests(unittest.TestCase):
@@ -63,6 +64,24 @@ class MarketingBrainTests(unittest.TestCase):
         dirty = "Hype yok — guzel arac https://example.com\n1. Birinci\n2. Ikinci\nâ"
         issues = lint_post(dirty)
         self.assertEqual(len(issues), 5)
+
+    def test_build_editorial_html(self) -> None:
+        html_out = build_editorial_html(
+            {
+                "eyebrow_left": "TEST",
+                "eyebrow_right": "LISTE",
+                "headline_prefix": "claude",
+                "headline_accent": "seo",
+                "headline_suffix": "araclari",
+                "items": [
+                    {"rank": "01", "badge": "CS", "title": "Claude SEO", "desc": "Teknik SEO", "author": "AgriciDaniel"},
+                    {"rank": "02", "badge": "GS", "title": "GEO-SEO", "desc": "AI arama", "author": "zubair"},
+                ],
+            }
+        )
+        self.assertIn("<em>seo</em>", html_out)
+        self.assertIn("Claude SEO", html_out)
+        self.assertIn("GEO-SEO", html_out)
 
 
 if __name__ == "__main__":

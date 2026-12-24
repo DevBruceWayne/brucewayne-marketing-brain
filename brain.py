@@ -9,6 +9,8 @@ import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
+from card import render_editorial_card
+
 DIRS = [
     "01-marka-kurallari",
     "02-formatlar",
@@ -255,6 +257,10 @@ def main() -> int:
     lint_src.add_argument("--text")
     lint_src.add_argument("--file", type=Path)
 
+    p_card = sub.add_parser("card", help="Render a 2x Retina editorial PNG card from a JSON spec")
+    p_card.add_argument("--spec", type=Path, required=True)
+    p_card.add_argument("--out", type=Path, required=True)
+
     args = parser.parse_args()
     if args.cmd == "init":
         init_vault(args.root)
@@ -298,6 +304,9 @@ def main() -> int:
                 print(f"WARN: {issue}")
             return 1
         print("OK: Ses tonu ve kurallara uygun.")
+    elif args.cmd == "card":
+        out = render_editorial_card(args.spec, args.out)
+        print(f"Rendered editorial card to {out}")
     return 0
 
 
